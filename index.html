@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beth Gerstenfeld — UX Design Director Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEAE0;
+    --paper-deep:#E6DFD1;
+    --ink:#1E1B16;
+    --ink-soft:#4A453C;
+    --brass:#A8752F;
+    --brass-deep:#8A5F22;
+    --teal:#2C4A48;
+    --line:#C9BFA9;
+    --white:#FBF9F4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.45;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    padding:52px 56px 44px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+  /* ===== HEADER ===== */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:22px;
+    gap:24px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(38px,5vw,52px);
+    letter-spacing:-0.01em;
+    line-height:1;
+  }
+  header .role{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:19px;
+    color:var(--brass-deep);
+    margin-top:6px;
+  }
+  .contact-block{
+    text-align:right;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    white-space:nowrap;
+  }
+  .contact-block a{color:var(--ink-soft); text-decoration:none;}
+  /* ===== POSITIONING ===== */
+  .positioning{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:28px;
+    align-items:start;
+    padding:20px 0 26px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:26px;
+  }
+  .stat{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:56px;
+    line-height:0.85;
+    color:var(--brass);
+  }
+  .stat span{
+    display:block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .positioning p{
+    font-size:15.5px;
+    color:var(--ink-soft);
+    max-width:66ch;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    padding:4px 10px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    color:var(--teal);
+  }
+  /* ===== FRAMEWORK GRID (signature element) ===== */
+  .framework{margin-bottom:28px;}
+  .section-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .quad-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .quad{
+    background:var(--white);
+    padding:16px 20px 18px;
+    display:grid;
+    grid-template-columns:40px 1fr;
+    gap:14px;
+  }
+  .quad .letter{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:34px;
+    color:var(--brass);
+    line-height:1;
+  }
+  .quad h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15.5px;
+    margin-bottom:5px;
+  }
+  .quad p{font-size:13px; color:var(--ink-soft);}
+  /* ===== WORK ===== */
+  .work{margin-bottom:26px;}
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  .work-card{border-top:2px solid var(--ink); padding-top:10px;}
+  .work-card .client{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15px;
+    margin-bottom:4px;
+  }
+  .work-card .domain{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--brass-deep);
+    margin-bottom:7px;
+    display:block;
+  }
+  .work-card p{font-size:12px; color:var(--ink-soft); line-height:1.5;}
+  /* ===== EXPERIENCE ===== */
+  .experience{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:36px;
+    margin-bottom:8px;
+  }
+  .exp-row{
+    display:grid;
+    grid-template-columns:98px 1fr;
+    gap:14px;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .exp-row:last-child{border-bottom:none;}
+  .exp-row .dates{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--teal);
+    padding-top:2px;
+  }
+  .exp-row .title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:14px;
+  }
+  .exp-row .org{font-size:12px; color:var(--ink-soft); margin-top:1px;}
+  .side-block{margin-bottom:22px;}
+  .side-block h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:10px;
+  }
+  .skill-list{display:flex; flex-wrap:wrap; gap:7px;}
+  .skill-list span{
+    font-size:11.5px;
+    background:var(--paper-deep);
+    padding:5px 10px;
+    border-radius:2px;
+    color:var(--ink-soft);
+  }
+  .edu p{font-size:12.5px; color:var(--ink-soft); margin-bottom:4px;}
+  .cta{
+    margin-top:10px;
+    padding:16px 20px;
+    background:var(--teal);
+    color:var(--white);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:2px;
+  }
+  .cta .say{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:16px;
+  }
+  .cta a{
+    color:var(--white);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid rgba(251,249,244,0.5);
+  }
+
+  @media (max-width:760px){
+    .page{padding:32px 20px;}
+    header{flex-direction:column; align-items:flex-start;}
+    .contact-block{text-align:left;}
+    .positioning{grid-template-columns:1fr;}
+    .quad-grid{grid-template-columns:1fr;}
+    .work-grid{grid-template-columns:1fr 1fr;}
+    .experience{grid-template-columns:1fr;}
+  }
+
+  @media print{
+    body{background:var(--white);}
+    .page{max-width:100%; padding:26px 34px;}
+    @page{size:Letter; margin:0.35in;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Beth Gerstenfeld</h1>
+      <div class="role">UX Design Director / Head of Design</div>
+    </div>
+    <div class="contact-block">
+      Austin, TX<br>
+      <a href="mailto:bethgerstenfeld@gmail.com">bethgerstenfeld@gmail.com</a><br>
+      512.653.9031 &nbsp;·&nbsp; <a href="https://linkedin.com/in/bethgerstenfeld">linkedin.com/in/bethgerstenfeld</a>
+    </div>
+  </header>
+
+  <section class="positioning">
+    <div class="stat">15+<span>Years in Design<br>Leadership</span></div>
+    <div>
+      <p>I build and lead design teams that ship measurable business results — turning research into roadmaps executives adopt, and turning fragmented design work into a repeatable operating model.</p>
+      <div class="tags">
+        <span class="tag">FINANCIAL SERVICES</span>
+        <span class="tag">E-COMMERCE</span>
+        <span class="tag">IOT</span>
+        <span class="tag">B2C</span>
+        <span class="tag">ENTERPRISE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="framework">
+    <div class="section-title">Leadership Framework</div>
+    <div class="quad-grid">
+      <div class="quad">
+        <div class="letter">S</div>
+        <div>
+          <h3>Strategic Vision</h3>
+          <p>Translate qualitative and quantitative research into product roadmaps — recommendations adopted directly by executive stakeholders at USAA's Chief Design Office.</p>
+        </div>
+      </div>
+      <div class="quad">
+        <div class="letter">T</div>
+        <div>
+          <h3>Team Leadership &amp; Growth</h3>
+          <p>Hire, mentor, and grow full-time and contract designers, building hard and soft skills that prepare individual contributors for their own leadership roles.</p>
+        </div>
+      </div>
+      <div class="quad">
+        <div class="letter">P</div>
+        <div>
+          <h3>Process &amp; Design Ops</h3>
+          <p>Architect end-to-end intake, requirements, and sign-off routines across product, legal, compliance, content, and accessibility — with fast, data-driven iteration loops.</p>
+        </div>
+      </div>
+      <div class="quad">
+        <div class="letter">A</div>
+        <div>
+          <h3>Design Advocacy &amp; Integration</h3>
+          <p>Embed design as a core partner inside agile development, setting the design-hygiene bar and earning design a permanent seat at the roadmap table.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work">
+    <div class="section-title">Selected Work</div>
+    <div class="work-grid">
+      <div class="work-card">
+        <span class="domain">Financial Services</span>
+        <div class="client">USAA Consumer Lending</div>
+        <p>Led the full modernization of USAA's consumer lending product suite, from research-backed roadmap through cross-functional delivery.</p>
+      </div>
+      <div class="work-card">
+        <span class="domain">IoT / Strategy</span>
+        <div class="client">Purina Connected Collar</div>
+        <p>Directed design and prototyping of an iOS companion app and helped shape Purina's go-to-market strategy for a connected dog collar.</p>
+      </div>
+      <div class="work-card">
+        <span class="domain">E-Commerce</span>
+        <div class="client">Under Armour Xpress</div>
+        <p>Partnered with the product team to simplify a complex print-on-demand workflow, shipping the first release of a responsive web platform.</p>
+      </div>
+      <div class="work-card">
+        <span class="domain">Accessibility</span>
+        <div class="client">Apple HomeKit (Beam)</div>
+        <p>Designed a fully accessible HomeKit companion app ahead of Apple's own — later invited to Apple HQ to present the design approach.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience">
+    <div>
+      <div class="section-title">Experience</div>
+      <div class="exp-row">
+        <div class="dates">2020–Present</div>
+        <div>
+          <div class="title">Design Lead, Consumer Lending</div>
+          <div class="org">USAA Federal Savings Bank, Chief Design Office</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="dates">2011–2019</div>
+        <div>
+          <div class="title">Senior Director of UX Design</div>
+          <div class="org">Mutual Mobile — Digital Design &amp; Development</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="dates">2008–2010</div>
+        <div>
+          <div class="title">UX Consultant &amp; Designer</div>
+          <div class="org">Self-Employed</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="dates">2004–2007</div>
+        <div>
+          <div class="title">UX/UI Design Lead</div>
+          <div class="org">Fusion Learning Systems</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="side-block">
+        <h4>Core Capabilities</h4>
+        <div class="skill-list">
+          <span>Design Strategy &amp; Roadmapping</span>
+          <span>Team Building &amp; Mentorship</span>
+          <span>Design Systems &amp; Ops</span>
+          <span>Stakeholder Alignment</span>
+          <span>Research-Driven Design</span>
+          <span>Agile Integration</span>
+          <span>Accessibility</span>
+        </div>
+      </div>
+      <div class="side-block edu">
+        <h4>Education</h4>
+        <p>BFA, Illustration — Rochester Institute of Technology</p>
+        <p>AAS, Design — Rhode Island School of Design</p>
+      </div>
+      <div class="cta">
+        <span class="say">Let's talk.</span>
+        <a href="mailto:bethgerstenfeld@gmail.com">bethgerstenfeld@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
